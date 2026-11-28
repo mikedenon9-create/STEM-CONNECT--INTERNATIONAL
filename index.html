@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="STEM CONNECT — connect, stream, share and grow.">
+<title>STEM CONNECT | Connect. Stream. Share.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+:root{--bg:#070a16;--panel:#10172b;--panel2:#141e38;--text:#f4f7ff;--muted:#9eaccb;--blue:#28b9ff;--purple:#a855f7;--cyan:#20f4dc;--line:#263451;--shadow:0 15px 50px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17275a 0,transparent 34%),radial-gradient(ellipse at 90% 15%,#35145b 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#080c1bdd;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.brand{font:800 1.15rem Orbitron,sans-serif;letter-spacing:1px;color:#fff}.brand span{color:var(--cyan);text-shadow:0 0 18px var(--cyan)}nav{display:flex;gap:17px;flex-wrap:wrap}nav a{font-size:.88rem;color:#dce6ff}
+.menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:10px}
+.hero{padding:76px 0 55px;min-height:440px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.75rem}
+h1{font:800 clamp(2.4rem,7vw,5.1rem)/1.05 Orbitron,sans-serif;margin:14px 0;background:linear-gradient(90deg,#fff,#6bdfff,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:700 clamp(1.5rem,4vw,2.2rem) Orbitron,sans-serif;margin:0 0 8px}h3{margin:0 0 7px}.lead{color:#c2cee8;font-size:1.08rem;max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:1px solid #3b6a99;background:linear-gradient(120deg,#087cc4,#6533a5);color:white;border-radius:14px;padding:12px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.22s transform,.22s box-shadow,.22s filter;box-shadow:0 0 20px #258cff33}.btn:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 0 28px #32cfff88;filter:brightness(1.15);text-decoration:none}.btn.alt{background:#101a30;border-color:#3a4d70}
+.hero-art{border:1px solid #49618c66;border-radius:28px;min-height:270px;padding:25px;background:linear-gradient(145deg,#132d50aa,#251340aa);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.orb{position:absolute;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#35dfff88,#843dff22 60%,transparent 70%);right:-25px;top:-30px;filter:blur(4px);animation:float 5s ease-in-out infinite}
+.signal{position:relative;display:grid;place-items:center;height:220px;font:800 1.4rem Orbitron;text-align:center;text-shadow:0 0 20px var(--blue)}
+@keyframes float{50%{transform:translate(-18px,20px) scale(1.1)}}@keyframes pulse{50%{box-shadow:0 0 34px #1bd9ff88}}@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+section{padding:48px 0;scroll-margin-top:80px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#121c34ed,#0c1224ed);border:1px solid #34466688;border-radius:20px;padding:20px;box-shadow:var(--shadow);transition:.25s transform,.25s border-color,.25s box-shadow;animation:rise .6s both}
+.card:hover{transform:translateY(-5px);border-color:#38dfff;box-shadow:0 0 25px #19cfff2c}.icon{font-size:1.7rem;margin-bottom:8px}.tag{display:inline-block;border:1px solid #267d7a;color:#78f9e8;background:#123c3a66;padding:3px 9px;border-radius:30px;font-size:.72rem;font-weight:800}
+.playerbox{background:#060914;border:1px solid #33496d;border-radius:22px;padding:15px;box-shadow:0 0 35px #247bff20}
+video{width:100%;max-height:520px;background:#000;border-radius:14px;aspect-ratio:16/9}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.field,textarea,select{width:100%;background:#080f20;color:white;border:1px solid #33496d;border-radius:12px;padding:12px;font:inherit;outline:none}.field:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #20f4dc20}
+.controls .field{flex:1;min-width:190px}.small{font-size:.83rem;color:var(--muted)}
+form{display:grid;gap:12px}.comment{border-bottom:1px solid #283650;padding:12px 0}.comment strong{color:#8beaff}.comment p{margin:5px 0}
+footer{border-top:1px solid #ffffff1a;padding:30px 0;color:var(--muted);text-align:center}
+.notice{border:1px solid #80652b;background:#382b123d;padding:13px;border-radius:13px;color:#f4d99c;font-size:.88rem}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#162b43;border:1px solid #42dfff;padding:10px 16px;border-radius:12px;display:none;z-index:50}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:1fr 1fr}nav{display:none;position:absolute;top:60px;left:0;right:0;background:#090e20;padding:18px;flex-direction:column}nav.open{display:flex}.menu{display:block}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero-art{min-height:220px}.signal{height:170px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home">STEM <span>CONNECT</span></a>
+<button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+<nav id="nav"><a href="#home">Home</a><a href="#tv">Live TV</a><a href="#radio">Radio</a><a href="#community">Community</a><a href="#advertise">Advertise</a><a href="#thanks">Thanks</a><a href="#about">About</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<section class="hero" id="home">
+<div><div class="eyebrow">A world of connection</div><h1>CONNECT.<br>STREAM.<br>SHARE.</h1>
+<p class="lead">Welcome to STEM CONNECT — discover broadcasts, join conversations, share your ideas and grow together.</p>
+<div class="actions"><a class="btn" href="#tv">Explore streaming</a><a class="btn alt" href="#community">Join the community</a></div></div>
+<div class="hero-art"><div class="orb"></div><div class="signal">✦ STEM CONNECT ✦<br><span style="color:#20f4dc;font-size:.8rem">YOUR WORLD. YOUR COMMUNITY.</span></div></div>
+</section>
+<section id="tv"><div class="section-head"><div><div class="eyebrow">Entertainment hub</div><h2>Live TV Studio</h2><p class="muted">Play a stream only when its broadcaster permits direct playback or embedding.</p></div><span class="tag">LIVE PLAYER</span></div>
+<div class="playerbox"><video id="video" controls playsinline></video><div class="controls"><input class="field" id="streamUrl" placeholder="Paste an authorised HTTPS HLS (.m3u8) stream URL"><button class="btn" id="playBtn">Play stream</button><button class="btn alt" id="stopBtn">Stop</button></div><p class="small" id="playerStatus">Ready. Some broadcaster pages only allow playback on their own website.</p></div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><div class="icon">🇺🇬</div><h3>Uganda TV directory</h3><p class="muted">Browse listed Ugandan channels such as BBS TV, KTV and Alpha Digital.</p><a href="https://broadcastatlas.com/official/ug" target="_blank" rel="noopener">Browse Uganda channels ↗</a></div>
+<div class="card"><div class="icon">🌍</div><h3>Official worldwide streams</h3><p class="muted">Directory maintained by Broadcast Atlas. Listings can change.</p><a href="https://broadcastatlas.com/official" target="_blank" rel="noopener">Explore official streams ↗</a></div>
+<div class="card"><div class="icon">📺</div><h3>Open Broadcast Atlas player</h3><p class="muted">If a channel does not allow embedding, watch it on its own page.</p><a href="https://broadcastatlas.com/" target="_blank" rel="noopener">Visit Broadcast Atlas ↗</a></div>
+</div>
+</section>
+<section id="radio"><div class="section-head"><div><div class="eyebrow">Listen worldwide</div><h2>Radio Lounge</h2><p class="muted">Find official radio streams and play them where permitted.</p></div></div>
+<div class="grid">
+<div class="card"><div class="icon">🎙️</div><h3>Radio directory</h3><p class="muted">Browse the current official stream catalogue.</p><a href="https://broadcastatlas.com/official" target="_blank" rel="noopener">Find radio stations ↗</a></div>
+<div class="card"><div class="icon">🎧</div><h3>Radio player</h3><p class="muted">Use the player above with a direct authorised audio stream URL. It supports common browser-playable formats; HLS support depends on the browser.</p></div>
+<div class="card"><div class="icon">🔊</div><h3>Stream guide</h3><p class="muted">The official playlist is intended for compatible media players; it is not a guarantee every entry can be embedded in a website.</p><a href="https://broadcastatlas.com/official.m3u" target="_blank" rel="noopener">Open official playlist ↗</a></div>
+</div></section>
+<section id="community"><div class="section-head"><div><div class="eyebrow">Your voice matters</div><h2>Community comments</h2><p class="muted">A local demo comment wall. Comments on this version are saved only in this browser.</p></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><form id="commentForm"><label>Your display name<input class="field" id="commentName" maxlength="35" required placeholder="e.g. Viewer"></label><label>Your comment<textarea id="commentText" rows="4" maxlength="500" required placeholder="Share something positive..."></textarea></label><button class="btn" type="submit">Post comment</button></form><p class="small">Please be respectful. Do not post phone numbers, passwords, private information or abusive content.</p></div>
+<div class="card"><h3>Latest comments</h3><div id="comments"><p class="muted">No comments yet. Start the conversation.</p></div><button class="btn alt" id="clearComments" type="button">Clear comments on this device</button></div>
+</div>
+</section>
+<section id="advertise"><div class="section-head"><div><div class="eyebrow">Promote with us</div><h2>Advertising & Promotions</h2><p class="muted">A dedicated space for businesses, creators, events and community announcements.</p></div></div>
+<div class="grid">
+<div class="card"><div class="icon">📣</div><h3>Promote a business</h3><p class="muted">Introduce a product or service with a clear description and contact details.</p></div>
+<div class="card"><div class="icon">🎨</div><h3>Creator spotlight</h3><p class="muted">Showcase creative projects, channels and community work.</p></div>
+<div class="card"><div class="icon">📅</div><h3>Events & announcements</h3><p class="muted">Share suitable school, community and entertainment events.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Request an advertising listing</h3><form id="adForm"><input class="field" id="adName" required maxlength="60" placeholder="Business / advertiser name"><input class="field" id="adTitle" required maxlength="80" placeholder="Advertisement title"><textarea id="adDesc" rows="3" required maxlength="500" placeholder="Describe what you want to promote"></textarea><input class="field" id="adLink" type="url" placeholder="Website or social link (optional)"><button class="btn" type="submit">Prepare advertising request</button></form><p class="small">This opens your email app to send a request; it does not automatically publish an advert.</p></div>
+</section>
+<section id="thanks"><div class="section-head"><div><div class="eyebrow">Thank you for supporting</div><h2>Support STEM CONNECT</h2><p class="muted">Your encouragement helps this independent project grow.</p></div></div>
+<div class="card"><div class="icon">💙</div><h3>Thank you for being part of the journey</h3><p>Support is completely optional. Please verify the recipient and payment details before sending money.</p>
+<div class="notice">Payment numbers are intentionally left as placeholders in this public starter version. Because a public website exposes payment/contact details to everyone, have a trusted parent or guardian review the numbers and payment wording before publishing them.</div>
+<p><strong>Mobile Money contact 1:</strong> <span class="muted">Add approved number after review</span></p><p><strong>Mobile Money contact 2:</strong> <span class="muted">Add approved number after review</span></p>
+</div></section>
+<section id="about"><div class="section-head"><div><div class="eyebrow">The vision</div><h2>About STEM CONNECT</h2></div></div><div class="card"><h3>One platform. Many connections.</h3><p class="muted">STEM CONNECT is a growing digital community concept bringing together entertainment, conversation, creativity and discovery. Built to be mobile-friendly, accessible and easy to explore.</p><p><a href="#home">Back to top ↑</a> · <a href="https://broadcastatlas.com/official" target="_blank" rel="noopener">Streaming source directory ↗</a></p></div></section>
+</div></main>
+<footer><div class="wrap"><div class="brand">STEM <span>CONNECT</span></div><p>Connect. Stream. Share. Grow.</p><p class="small">Third-party streams remain the property of their broadcasters. STEM CONNECT is not affiliated with Broadcast Atlas.</p><p class="small">© <span id="year"></span> STEM CONNECT</p></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+$('menuBtn').addEventListener('click',()=>$('nav').classList.toggle('open'));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>$('nav').classList.remove('open')));
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+let hls=null;
+$('playBtn').onclick=()=>{
+ const url=$('streamUrl').value.trim(),v=$('video');
+ if(!/^https:\/\//i.test(url)){toast('Please enter a valid HTTPS stream URL.');return}
+ if(hls){hls.destroy();hls=null}
+ if(url.includes('.m3u8')&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));$('playerStatus').textContent='Loading HLS stream…'}
+ else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;v.play().catch(()=>{});$('playerStatus').textContent='Loading stream…'}
+ else{v.src=url;v.play().catch(()=>{});$('playerStatus').textContent='Attempting browser playback. This format may not be supported.'}
+};
+$('stopBtn').onclick=()=>{if(hls){hls.destroy();hls=null} $('video').pause();$('video').removeAttribute('src');$('video').load();$('playerStatus').textContent='Playback stopped.'};
+function getComments(){try{return JSON.parse(localStorage.getItem('stemComments')||'[]')}catch{return []}}
+function renderComments(){const list=getComments(),box=$('comments');box.innerHTML='';if(!list.length){box.innerHTML='<p class="muted">No comments yet. Start the conversation.</p>';return}
+list.slice().reverse().forEach(c=>{const d=document.createElement('div');d.className='comment';const b=document.createElement('strong');b.textContent=c.name;const p=document.createElement('p');p.textContent=c.text;const t=document.createElement('span');t.className='small';t.textContent=c.date;d.append(b,p,t);box.append(d)})}
+$('commentForm').addEventListener('submit',e=>{e.preventDefault();const name=$('commentName').value.trim(),txt=$('commentText').value.trim();if(!name||!txt)return;const arr=getComments();arr.push({name,text:txt,date:new Date().toLocaleString()});localStorage.setItem('stemComments',JSON.stringify(arr.slice(-50)));$('commentText').value='';renderComments();toast('Comment saved on this device.')});
+$('clearComments').onclick=()=>{if(confirm('Clear comments saved on this device?')){localStorage.removeItem('stemComments');renderComments()}};
+$('adForm').addEventListener('submit',e=>{e.preventDefault();const n=$('adName').value.trim(),t=$('adTitle').value.trim(),d=$('adDesc').value.trim(),l=$('adLink').value.trim();const subject=encodeURIComponent('STEM CONNECT advertising request: '+t);const body=encodeURIComponent('Advertiser: '+n+'\nTitle: '+t+'\nDescription: '+d+'\nLink: '+l);location.href='mailto:?subject='+subject+'&body='+body});
+renderComments();
+</script>
+</body></html>
